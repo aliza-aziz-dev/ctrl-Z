@@ -1,0 +1,21 @@
+flowchart LR
+    subgraph ENV["sim/ - Member 1"]
+        SW["SimWorld (random maps)"]
+        OC["OracleClient / DemoOracle"]
+        V["3D viewer"]
+        M["results.csv"]
+    end
+    MAIN["main.py (merge point)"]
+    NAV["nav/ Navigator - Member 2"]
+    BR["brain/ Brain - Member 3"]
+
+    SW -- Observation --> MAIN
+    OC -- Observation --> MAIN
+    MAIN -- "update(observations)" --> NAV
+    MAIN -- "decide(observations)" --> BR
+    BR -- "Goals, Reports" --> MAIN
+    NAV -- "next_position" --> MAIN
+    MAIN -- "step(actions), report_discovery" --> SW
+    MAIN -- "step(actions), report_discovery" --> OC
+    SW -. "sirf dikhane ke liye" .-> V
+    MAIN --> M

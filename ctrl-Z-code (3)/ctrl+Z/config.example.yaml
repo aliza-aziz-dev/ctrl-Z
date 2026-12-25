@@ -1,0 +1,4 @@
+base_url: replace-with-oracle-url
+team_id: replace-with-team-id
+api_key: replace-with-team-key
+timeout: 10.0
